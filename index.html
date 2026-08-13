@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan &middot; Student Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__brand">Student Register</span>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="topbar__link is-active" href="index.html">Scan</a>
+        <a class="topbar__link" href="generator.html">Generate</a>
+        <a class="topbar__link" href="records.html">Records</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="page__eyebrow">Check-in</p>
+    <h1 class="page__title">Scan a student QR code</h1>
+
+    <div class="viewfinder">
+      <video id="camera-feed" playsinline muted></video>
+      <div class="viewfinder__frame" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <p id="scan-status" class="scan-status" role="status">Starting camera&hellip;</p>
+
+    <!-- Off-screen canvas used to grab still frames for decoding. -->
+    <canvas id="scan-canvas" hidden></canvas>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>

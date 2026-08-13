@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate &middot; Student Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__brand">Student Register</span>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="topbar__link" href="index.html">Scan</a>
+        <a class="topbar__link is-active" href="generator.html">Generate</a>
+        <a class="topbar__link" href="records.html">Records</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="page__eyebrow">New student</p>
+    <h1 class="page__title">Generate a QR code</h1>
+
+    <div class="card">
+      <form id="generator-form">
+        <div class="field">
+          <label for="student-name">Student's name</label>
+          <input type="text" id="student-name" name="student-name" required />
+        </div>
+
+        <div class="field">
+          <label for="student-phone">Student's phone number</label>
+          <input type="tel" id="student-phone" name="student-phone" required />
+        </div>
+
+        <div class="field">
+          <label for="guardian-phone">Guardian's phone number</label>
+          <input type="tel" id="guardian-phone" name="guardian-phone" required />
+        </div>
+
+        <div class="field">
+          <label for="grade-level">Grade level</label>
+          <input type="text" id="grade-level" name="grade-level" required />
+        </div>
+
+        <div class="field">
+          <label for="group">Group</label>
+          <input type="text" id="group" name="group" required />
+        </div>
+
+        <button type="submit" id="generate-btn" class="btn btn-primary">Generate QR code</button>
+        <p id="form-error" class="scan-status scan-status--error" hidden></p>
+      </form>
+
+      <div id="qr-result" class="qr-result" hidden>
+        <p class="qr-result__name" id="generated-name"></p>
+        <div id="qr-canvas-holder" class="qr-canvas-holder"></div>
+        <p>
+          <a id="download-link" class="btn btn-secondary" href="#" hidden download>Download QR code</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/generator.js"></script>
+</body>
+</html>

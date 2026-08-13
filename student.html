@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student &middot; Student Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__brand">Student Register</span>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="topbar__link" href="index.html">Scan</a>
+        <a class="topbar__link" href="generator.html">Generate</a>
+        <a class="topbar__link" href="records.html">Records</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="page__eyebrow">Scanned student</p>
+    <h1 class="page__title">Student details</h1>
+
+    <div id="loading-card" class="card info-card">
+      <p>Looking up this student&hellip;</p>
+    </div>
+
+    <div id="student-card" class="card" hidden>
+      <p class="detail-name" id="detail-name"></p>
+
+      <dl>
+        <div class="detail-row">
+          <dt>Student's phone</dt>
+          <dd id="detail-phone"></dd>
+        </div>
+        <div class="detail-row">
+          <dt>Guardian's phone</dt>
+          <dd id="detail-guardian"></dd>
+        </div>
+        <div class="detail-row">
+          <dt>Grade level</dt>
+          <dd id="detail-grade"></dd>
+        </div>
+        <div class="detail-row">
+          <dt>Group</dt>
+          <dd id="detail-group"></dd>
+        </div>
+      </dl>
+
+      <div class="stamp-actions">
+        <button type="button" id="paid-btn" class="stamp-btn stamp-btn--paid">
+          <span class="stamp-label">Mark as Paid</span>
+        </button>
+        <button type="button" id="attended-btn" class="stamp-btn stamp-btn--attended">
+          <span class="stamp-label">Mark as Attended</span>
+        </button>
+      </div>
+      <p id="action-error" class="scan-status scan-status--error" hidden></p>
+    </div>
+
+    <div id="not-found-card" class="card info-card" hidden>
+      <h1>Student not found</h1>
+      <p>This QR code doesn&rsquo;t match any student in the database. Generate a new code or try scanning again.</p>
+      <p><a class="btn btn-secondary" href="index.html">Back to scanner</a></p>
+    </div>
+
+    <div id="error-card" class="card info-card info-card--error" hidden>
+      <h1>Couldn&rsquo;t load this student</h1>
+      <p id="error-message"></p>
+      <p><a class="btn btn-secondary" href="index.html">Back to scanner</a></p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

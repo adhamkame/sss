@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Records &middot; Student Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__brand">Student Register</span>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="topbar__link" href="index.html">Scan</a>
+        <a class="topbar__link" href="generator.html">Generate</a>
+        <a class="topbar__link is-active" href="records.html">Records</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <p class="page__eyebrow">Ledger</p>
+    <h1 class="page__title">Attendance &amp; payment records</h1>
+
+    <div id="records-loading" class="empty-state">
+      <p>Loading records&hellip;</p>
+    </div>
+
+    <table id="records-table" class="ledger" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Student name</th>
+          <th scope="col">Payment</th>
+          <th scope="col">Attendance</th>
+        </tr>
+      </thead>
+      <tbody id="records-body"></tbody>
+    </table>
+
+    <div id="records-empty" class="empty-state" hidden>
+      <p>No students scanned yet. Scan a QR code to add a student here.</p>
+    </div>
+
+    <div id="records-error" class="empty-state empty-state--error" hidden>
+      <p id="records-error-message"></p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/records.js"></script>
+</body>
+</html>
